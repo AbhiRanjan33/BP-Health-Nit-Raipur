@@ -24,6 +24,7 @@ export interface IFitData {
 }
 
 export interface IPatientProfile {
+  name: string;  // ← NEW
   gender: 'male' | 'female' | 'other';
   age: number;
   height: number;
@@ -73,7 +74,9 @@ const FitDataSchema: Schema = new Schema({
   createdAt: { type: Date, default: Date.now },
 });
 
+// models/User.ts
 const PatientProfileSchema: Schema = new Schema({
+  name: { type: String, required: true, trim: true },
   gender: { type: String, enum: ['male', 'female', 'other'], required: true },
   age: { type: Number, required: true, min: 1, max: 120 },
   height: { type: Number, required: true, min: 100, max: 250 },
@@ -88,7 +91,7 @@ const PatientProfileSchema: Schema = new Schema({
   chronic_obstructive_pulmonary_disorder: { type: String, enum: ['yes', 'no'], required: true },
   createdAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now },
-});
+}, { strict: false }); // THIS LINE IS THE FIX
 
 const UserSchema: Schema = new Schema({
   clerkId: { type: String, required: true, unique: true },

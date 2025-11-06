@@ -14,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { User, Heart, Ruler, Weight, Cigarette, AlertCircle, CheckCircle, Edit3, Save, X } from "lucide-react";
 
 interface ProfileData {
+  name?: string;  // ← NEW
   gender: string;
   age: number;
   height: number;
@@ -138,6 +139,15 @@ export default function PatientProfileCard({ open, onClose }: { open: boolean; o
             // === EDIT FORM ===
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="md:col-span-2">
+    <Label>Full Name</Label>
+    <Input
+      type="text"
+      value={formData.name || ""}
+      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+      placeholder="John Doe"
+    />
+  </div>
                 <div>
                   <Label>Gender</Label>
                   <Select
@@ -231,6 +241,10 @@ export default function PatientProfileCard({ open, onClose }: { open: boolean; o
             // === VIEW MODE ===
             <>
               <div className="grid grid-cols-2 gap-4">
+                <div>
+    <p className="text-sm text-gray-500">Name</p>
+    <p className="font-medium capitalize">{profile.name || "Not set"}</p>
+  </div>
                 <div><p className="text-sm text-gray-500">Gender</p><p className="font-medium capitalize">{profile.gender}</p></div>
                 <div><p className="text-sm text-gray-500">Age</p><p className="font-medium">{profile.age} years</p></div>
                 <div><p className="text-sm text-gray-500 flex items-center gap-1"><Ruler className="h-4 w-4" /> Height</p><p className="font-medium">{profile.height} cm</p></div>

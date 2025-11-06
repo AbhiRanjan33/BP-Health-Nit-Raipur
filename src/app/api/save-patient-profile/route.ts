@@ -13,8 +13,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'clerkId required' }, { status: 400 });
     }
 
-    // Convert numbers
     const profile = {
+      name: profileData.name?.trim(),  // ← NEW
       gender: profileData.gender,
       age: Number(profileData.age),
       height: Number(profileData.height),
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
-    console.log(`Profile saved for ${clerkId}`);
+    console.log(`Profile saved for ${clerkId}:`, profile);
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error('Profile Save Error:', err);

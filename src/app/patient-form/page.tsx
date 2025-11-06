@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, User } from "lucide-react";
 
 export default function PatientProfileForm() {
   const router = useRouter();
@@ -18,6 +18,7 @@ export default function PatientProfileForm() {
   const [loading, setLoading] = useState(false);
 
   const [formData, setFormData] = useState({
+    name: "",  // ← NEW
     gender: "",
     age: "",
     height: "",
@@ -43,14 +44,19 @@ export default function PatientProfileForm() {
       return;
     }
 
+    if (!formData.name.trim()) {
+      alert("Name is required.");
+      return;
+    }
+
     setLoading(true);
     try {
       const res = await fetch('/api/save-patient-profile', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          clerkId: user.id,   // ← SEND CLERK ID
-          ...formData         // ← SPREAD FORM DATA
+          clerkId: user.id,
+          ...formData,
         }),
       });
 
@@ -59,9 +65,8 @@ export default function PatientProfileForm() {
         throw new Error(error.error || 'Save failed');
       }
 
-      console.log("Profile saved:", { clerkId: user.id, ...formData });
       alert("Profile saved successfully!");
-      router.push("/dashboard/patient");  // ← REDIRECT
+      router.push("/dashboard/patient");
     } catch (err: any) {
       console.error("Save Error:", err);
       alert(err.message || "Failed to save.");
@@ -81,6 +86,21 @@ export default function PatientProfileForm() {
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-6">
+            {/* NAME FIELD */}
+            <div>
+              <Label htmlFor="name" className="flex items-center gap-1">
+                <User className="h-4 w-4" /> Full Name
+              </Label>
+              <Input
+                id="name"
+                type="text"
+                placeholder="e.g., John Doe"
+                value={formData.name}
+                onChange={(e) => handleChange("name", e.target.value)}
+                required
+              />
+            </div>
+
             {/* ROW 1: Gender & Age */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
